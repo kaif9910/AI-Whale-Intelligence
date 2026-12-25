@@ -34,13 +34,20 @@
   color: #f7f2eb !important;
 }
 
-[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] .react-aria-ComboBox,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] .react-aria-ComboBox > div {
   background: #fff9f0 !important;
   border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  border-radius: 0.5rem !important;
 }
 
 [data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] *,
-[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] input {
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] input,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] .react-aria-ComboBox *,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] .react-aria-ComboBox input,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] input,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [role="combobox"] {
   color: #12343b !important;
   -webkit-text-fill-color: #12343b !important;
   caret-color: #12343b !important;
@@ -49,10 +56,13 @@
 
 [data-testid="stSidebar"] [data-testid="stSelectbox"] svg {
   fill: #12343b !important;
+  color: #12343b !important;
 }
 
 div[data-baseweb="popover"] [role="option"],
-div[data-baseweb="popover"] [role="option"] * {
+div[data-baseweb="popover"] [role="option"] *,
+.react-aria-Popover [role="option"],
+.react-aria-Popover [role="option"] * {
   color: #12343b !important;
 }
 
