@@ -1,4 +1,4 @@
-@import url(''https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap'');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
 
 :root {
   --paper: #f5efe4;
@@ -39,8 +39,11 @@
   border: 1px solid rgba(255, 255, 255, 0.42) !important;
 }
 
-[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] * {
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] *,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] input {
   color: #12343b !important;
+  -webkit-text-fill-color: #12343b !important;
+  caret-color: #12343b !important;
   fill: #12343b !important;
 }
 
@@ -98,6 +101,7 @@ div[data-baseweb="popover"] [role="option"] * {
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
+  margin-bottom: 1rem;
 }
 
 .hero-shell::after {
@@ -108,6 +112,7 @@ div[data-baseweb="popover"] [role="option"] * {
   height: 280px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(29,107,113,0.16), transparent 68%);
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -190,11 +195,17 @@ div[data-baseweb="popover"] [role="option"] * {
 
 .metric-card {
   border-radius: 24px;
-  padding: 1.2rem 1.15rem;
+  padding: 1.15rem 1rem;
   background: rgba(255, 250, 242, 0.92);
   border: 1px solid rgba(18, 52, 59, 0.08);
   box-shadow: 0 12px 36px rgba(18, 52, 59, 0.08);
-  min-height: 154px;
+  min-height: 164px;
+  height: 164px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  overflow: hidden;
 }
 
 .metric-card.teal {
@@ -220,9 +231,11 @@ div[data-baseweb="popover"] [role="option"] * {
 .metric-value {
   font-family: "Space Grotesk", sans-serif;
   color: var(--ink);
-  font-size: 2rem;
-  line-height: 1;
+  font-size: clamp(1.15rem, 1.55vw, 1.85rem);
+  line-height: 1.1;
   margin: 0.5rem 0 0.45rem 0;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
 }
 
 .metric-delta {
@@ -233,11 +246,13 @@ div[data-baseweb="popover"] [role="option"] * {
 .metric-delta.positive { color: var(--positive); }
 .metric-delta.negative { color: var(--negative); }
 .metric-delta.neutral { color: var(--ink-soft); }
-.panel {
+
+/* Style Streamlit native bordered containers used as chart/summary panels */
+[data-testid="stVerticalBlockBorderWrapper"] {
   background: rgba(255, 251, 244, 0.94);
-  border: 1px solid rgba(18, 52, 59, 0.08);
-  border-radius: 28px;
-  padding: 1.15rem 1.15rem 0.4rem 1.15rem;
+  border: 1px solid rgba(18, 52, 59, 0.08) !important;
+  border-radius: 28px !important;
+  padding: 1.15rem 1.15rem 0.65rem 1.15rem !important;
   box-shadow: 0 16px 42px rgba(18, 52, 59, 0.07);
 }
 
@@ -302,6 +317,19 @@ div[data-baseweb="popover"] [role="option"] * {
 .news-score {
   font-size: 0.88rem;
   font-weight: 600;
+}
+
+.news-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.news-link:hover {
+  text-decoration: underline;
 }
 
 .footer-note {
